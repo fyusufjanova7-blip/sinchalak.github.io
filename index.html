@@ -1,0 +1,1045 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SINCHALAK | Abdulla Qahhor</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/framer-motion/11.11.17/framer-motion.js"></script>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;900&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root{
+--gold:#d4af37;
+--gold2:#f8e08e;
+--dark:#050505;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+background:#050505;
+color:#fff;
+font-family:Poppins,sans-serif;
+overflow-x:hidden;
+}
+
+html{scroll-behavior:smooth}
+
+.gold{
+background:linear-gradient(135deg,#b8860b,#f8e08e,#d4af37,#8b6508);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.navbar{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+z-index:100;
+background:rgba(0,0,0,.88);
+backdrop-filter:blur(15px);
+border-bottom:1px solid rgba(212,175,55,.25);
+}
+
+.nav-inner{
+max-width:1300px;
+margin:auto;
+padding:18px 30px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+font-family:Cinzel,serif;
+font-size:23px;
+font-weight:900;
+letter-spacing:3px;
+}
+
+.nav-links{
+display:flex;
+gap:30px;
+align-items:center;
+}
+
+.nav-links a{
+text-decoration:none;
+color:#ddd;
+font-size:13px;
+transition:.3s;
+}
+
+.nav-links a:hover{color:var(--gold)}
+
+.menu-btn{
+display:none;
+background:none;
+border:none;
+color:var(--gold);
+font-size:27px;
+cursor:pointer;
+}
+
+.hero{
+min-height:100vh;
+position:relative;
+display:flex;
+align-items:center;
+padding:120px 6% 70px;
+overflow:hidden;
+background:
+linear-gradient(90deg,rgba(0,0,0,.96),rgba(0,0,0,.78),rgba(0,0,0,.95)),
+url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?q=80&w=2000');
+background-size:cover;
+background-position:center;
+}
+
+.hero::before{
+content:"";
+position:absolute;
+inset:0;
+background:radial-gradient(ellipse at center,rgba(212,175,55,.12),transparent 65%);
+pointer-events:none;
+}
+
+.hero-container{
+max-width:1400px;
+width:100%;
+margin:auto;
+display:grid;
+grid-template-columns:1fr 1.3fr 1fr;
+align-items:center;
+gap:30px;
+position:relative;
+z-index:2;
+}
+
+.portrait{
+width:100%;
+max-width:340px;
+height:490px;
+object-fit:cover;
+object-position:center;
+border:1px solid rgba(212,175,55,.55);
+border-radius:8px;
+box-shadow:0 0 50px rgba(212,175,55,.16);
+mask-image:linear-gradient(to bottom,black 75%,transparent 100%);
+}
+
+.hero-content{text-align:center}
+
+.subtitle{
+font-size:12px;
+letter-spacing:6px;
+color:var(--gold);
+margin-bottom:20px;
+}
+
+.hero-title{
+font-family:Cinzel,serif;
+font-size:clamp(40px,6vw,90px);
+font-weight:900;
+line-height:1.1;
+letter-spacing:3px;
+text-shadow:0 0 30px rgba(212,175,55,.25);
+}
+
+.hero-description{
+color:#aaa;
+font-size:14px;
+line-height:2;
+max-width:450px;
+margin:25px auto;
+}
+
+.buttons{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:12px;
+}
+
+.btn{
+padding:13px 22px;
+border:1px solid var(--gold);
+border-radius:4px;
+font-size:12px;
+font-weight:600;
+letter-spacing:1px;
+text-decoration:none;
+cursor:pointer;
+transition:.3s;
+display:inline-block;
+}
+
+.btn-gold{
+background:linear-gradient(135deg,#b8860b,#f8e08e,#d4af37);
+color:#000;
+}
+
+.btn-outline{
+background:transparent;
+color:var(--gold);
+}
+
+.btn:hover{
+transform:translateY(-4px);
+box-shadow:0 0 25px rgba(212,175,55,.3);
+}
+
+.book-wrap{
+perspective:1000px;
+display:flex;
+justify-content:center;
+}
+
+.book{
+width:260px;
+height:390px;
+object-fit:cover;
+border-radius:4px;
+border:1px solid #d4af37;
+box-shadow:0 0 40px rgba(212,175,55,.3);
+transform:rotateY(-12deg);
+transition:.5s;
+}
+
+.book:hover{transform:rotateY(0deg) scale(1.04)}
+
+.section{
+padding:90px 6%;
+max-width:1400px;
+margin:auto;
+}
+
+.section-heading{
+text-align:center;
+margin-bottom:50px;
+}
+
+.section-heading h2{
+font-family:Cinzel,serif;
+font-size:clamp(28px,4vw,44px);
+font-weight:700;
+}
+
+.section-heading p{
+color:#888;
+margin-top:12px;
+font-size:13px;
+}
+
+.info-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:20px;
+}
+
+.info-card{
+padding:30px 22px;
+background:linear-gradient(145deg,#151515,#080808);
+border:1px solid rgba(212,175,55,.2);
+border-radius:10px;
+transition:.4s;
+}
+
+.info-card:hover{
+transform:translateY(-8px);
+border-color:var(--gold);
+box-shadow:0 10px 40px rgba(212,175,55,.1);
+}
+
+.info-icon{
+font-size:30px;
+margin-bottom:20px;
+}
+
+.info-card h3{
+color:var(--gold);
+font-family:Cinzel,serif;
+font-size:18px;
+margin-bottom:12px;
+}
+
+.info-card p{
+color:#999;
+font-size:12px;
+line-height:1.9;
+}
+
+.premium-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+}
+
+.premium-card{
+padding:35px;
+background:linear-gradient(145deg,#171717,#080808);
+border:1px solid rgba(212,175,55,.25);
+border-radius:12px;
+text-align:center;
+transition:.4s;
+}
+
+.premium-card:hover{
+transform:translateY(-8px);
+border-color:var(--gold);
+box-shadow:0 0 40px rgba(212,175,55,.12);
+}
+
+.premium-card .icon{font-size:45px;margin-bottom:20px}
+
+.premium-card h3{
+font-family:Cinzel,serif;
+font-size:20px;
+color:var(--gold);
+margin-bottom:15px;
+}
+
+.premium-card p{
+font-size:13px;
+color:#999;
+line-height:1.8;
+margin-bottom:25px;
+}
+
+.quiz-box{
+max-width:800px;
+margin:auto;
+padding:35px;
+background:#0d0d0d;
+border:1px solid rgba(212,175,55,.35);
+border-radius:12px;
+}
+
+.quiz-top{
+display:flex;
+justify-content:space-between;
+gap:10px;
+color:var(--gold);
+font-size:13px;
+margin-bottom:25px;
+}
+
+.question{
+font-size:20px;
+font-weight:600;
+margin-bottom:25px;
+line-height:1.6;
+}
+
+.answers{
+display:grid;
+gap:12px;
+}
+
+.answer{
+padding:15px;
+background:#171717;
+border:1px solid #333;
+color:#ddd;
+text-align:left;
+border-radius:5px;
+cursor:pointer;
+transition:.2s;
+font-size:14px;
+}
+
+.answer:hover{
+border-color:var(--gold);
+background:#222;
+}
+
+.answer.correct{
+background:#15331e;
+border-color:#4caf50;
+}
+
+.answer.wrong{
+background:#351515;
+border-color:#e74c3c;
+}
+
+.answer:disabled{cursor:default}
+
+.quiz-bottom{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-top:25px;
+gap:10px;
+}
+
+#feedback{font-size:13px;color:var(--gold)}
+
+.game-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:20px;
+}
+
+.game-card{
+padding:30px;
+background:#101010;
+border:1px solid rgba(212,175,55,.25);
+border-radius:10px;
+}
+
+.game-card h3{
+color:var(--gold);
+font-family:Cinzel,serif;
+margin-bottom:15px;
+}
+
+.memory-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:10px;
+margin-top:20px;
+}
+
+.memory-card{
+height:75px;
+background:#1a1a1a;
+border:1px solid var(--gold);
+border-radius:6px;
+font-size:25px;
+cursor:pointer;
+color:var(--gold);
+}
+
+.memory-card.open,.memory-card.matched{
+background:#29220e;
+}
+
+.crossword{
+display:grid;
+gap:10px;
+margin-top:20px;
+}
+
+.crossword input{
+width:100%;
+padding:12px;
+background:#181818;
+border:1px solid #333;
+border-radius:5px;
+color:#fff;
+outline:none;
+}
+
+.crossword input:focus{border-color:var(--gold)}
+
+.rank-table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+}
+
+.rank-table th,.rank-table td{
+padding:15px;
+border-bottom:1px solid #292929;
+text-align:left;
+font-size:13px;
+}
+
+.rank-table th{color:var(--gold)}
+
+footer{
+padding:50px 6%;
+background:#080808;
+border-top:1px solid rgba(212,175,55,.2);
+text-align:center;
+}
+
+footer h2{
+font-family:Cinzel,serif;
+font-size:25px;
+color:var(--gold);
+letter-spacing:4px;
+}
+
+footer p{
+color:#777;
+font-size:12px;
+margin-top:15px;
+}
+
+@media(max-width:1000px){
+.hero-container{
+grid-template-columns:1fr 1fr;
+}
+.portrait{display:none}
+.hero-content{grid-column:1}
+.book-wrap{grid-column:2}
+.info-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:700px){
+.nav-inner{padding:15px 20px}
+.menu-btn{display:block}
+.nav-links{
+display:none;
+position:absolute;
+top:70px;
+left:0;
+width:100%;
+padding:25px;
+background:#080808;
+flex-direction:column;
+border-bottom:1px solid var(--gold);
+}
+.nav-links.active{display:flex}
+.hero{padding:110px 20px 60px}
+.hero-container{grid-template-columns:1fr}
+.hero-content{grid-column:1}
+.book-wrap{grid-column:1;margin-top:35px}
+.book{width:190px;height:285px}
+.hero-title{font-size:45px}
+.info-grid{grid-template-columns:1fr}
+.premium-grid{grid-template-columns:1fr}
+.game-grid{grid-template-columns:1fr}
+.section{padding:65px 20px}
+.quiz-box{padding:20px}
+.question{font-size:17px}
+.memory-card{height:60px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+<div class="nav-inner">
+<div class="logo gold">SINCHALAK</div>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<div class="nav-links" id="navLinks">
+<a href="#home">Bosh sahifa</a>
+<a href="#about">Asar haqida</a>
+<a href="#games">O'yinlar</a>
+<a href="#quiz">Testlar</a>
+<a href="#ranking">Reyting</a>
+</div>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+
+<div class="hero-container">
+
+<div>
+<img src="https://corp.uzairways.com/sites/default/files/inline-images/photo_2020-11-23_15-48-36.jpg" class="portrait" alt="Abdulla Qahhor portreti">
+</div>
+
+<div class="hero-content">
+
+<p class="subtitle">O'ZBEK ADABIYOTINING DURDONASI</p>
+
+<h1 class="hero-title gold">SINCHALAK</h1>
+
+<p style="font-family:Cinzel,serif;color:#d4af37;font-size:17px;letter-spacing:3px">
+ABDULLA QAHHOR
+</p>
+
+<p class="hero-description">
+O'zbek adabiyotining buyuk namoyandasi Abdulla Qahhor
+qalamiga mansub mashhur qissa. Asar olamiga sayohat,
+bilimlarni sinash va adabiyotning sehrini his etish.
+</p>
+
+<div class="buttons">
+<a href="#about" class="btn btn-gold">ASARNI O'RGANISH</a>
+<a href="#quiz" class="btn btn-outline">TEST TOPSHIRISH</a>
+<a href="#games" class="btn btn-outline">O'YINLAR</a>
+</div>
+
+</div>
+
+<div class="book-wrap">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSr9MH6BsxmLuU_OBdMnF05JPIA2mDsJUsGzfmxmnLg7A&s" class="book" alt="Sinchalak kitob muqovasi">
+</div>
+
+</div>
+</section>
+
+<!-- INFO CARDS -->
+<section class="section" id="about">
+
+<div class="section-heading">
+<h2 class="gold">ASAR HAQIDA</h2>
+<p>Sinchalak qissasi haqida muhim ma'lumotlar</p>
+</div>
+
+<div class="info-grid">
+
+<div class="info-card">
+<div class="info-icon">📖</div>
+<h3>Asar nomi</h3>
+<p>Sinchalak — Abdulla Qahhor tomonidan yozilgan mashhur qissa.</p>
+</div>
+
+<div class="info-card">
+<div class="info-icon">✍️</div>
+<h3>Muallif</h3>
+<p>Abdulla Qahhor — o'zbek adabiyotining yirik yozuvchisi va dramaturgi.</p>
+</div>
+
+<div class="info-card">
+<div class="info-icon">📚</div>
+<h3>Janri</h3>
+<p>Qissa. Asarda inson xarakteri, jamiyat va hayotiy voqealar tasvirlanadi.</p>
+</div>
+
+<div class="info-card">
+<div class="info-icon">✨</div>
+<h3>Asar g'oyasi</h3>
+<p>Insonning kuchi, bilim, mas'uliyat va jamiyatdagi o'rni haqida fikr yuritiladi.</p>
+</div>
+
+</div>
+</section>
+
+<!-- PREMIUM -->
+<section class="section">
+
+<div class="section-heading">
+<h2 class="gold">BILIM OLAMIGA SAYOHAT</h2>
+<p>Sinchalak bilan bilim va tafakkur dunyosini kashf eting</p>
+</div>
+
+<div class="premium-grid">
+
+<div class="premium-card">
+<div class="icon">📘</div>
+<h3>Asar haqida</h3>
+<p>Qissa mazmuni, muallif hayoti va adabiy tahlillar bilan tanishing.</p>
+<a href="#about" class="btn btn-outline">BATAFSIL</a>
+</div>
+
+<div class="premium-card">
+<div class="icon">🎮</div>
+<h3>O'yinlar dunyosi</h3>
+<p>Qiziqarli xotira o'yinlari va so'z jumboqlari orqali bilimingizni oshiring.</p>
+<a href="#games" class="btn btn-outline">O'YNASH</a>
+</div>
+
+<div class="premium-card">
+<div class="icon">🏆</div>
+<h3>Bilimlar reytingi</h3>
+<p>Test natijalaringizni kuzating va eng yaxshi natijangizni saqlang.</p>
+<a href="#ranking" class="btn btn-outline">REYTING</a>
+</div>
+
+</div>
+</section>
+
+<!-- QUIZ -->
+<section class="section" id="quiz">
+
+<div class="section-heading">
+<h2 class="gold">BILIMLARINGIZNI SINANG</h2>
+<p>Sinchalak asari bo'yicha test</p>
+</div>
+
+<div class="quiz-box">
+
+<div class="quiz-top">
+<span id="questionCount">Savol: 1 / 30</span>
+<span id="score">Ball: 0</span>
+</div>
+
+<div class="question" id="question">
+Test yuklanmoqda...
+</div>
+
+<div class="answers" id="answers"></div>
+
+<div class="quiz-bottom">
+<span id="feedback"></span>
+<button class="btn btn-gold" id="nextBtn" onclick="nextQuestion()" disabled>
+KEYINGI →
+</button>
+</div>
+
+</div>
+</section>
+
+<!-- GAMES -->
+<section class="section" id="games">
+
+<div class="section-heading">
+<h2 class="gold">O'YINLAR DUNYOSI</h2>
+<p>Bilim va xotirangizni sinovdan o'tkazing</p>
+</div>
+
+<div class="game-grid">
+
+<div class="game-card">
+<h3>🧠 Memory Match</h3>
+<p style="color:#888;font-size:13px">Bir xil belgilarni toping.</p>
+
+<div style="margin-top:15px;color:#d4af37;font-size:13px">
+Urinishlar: <span id="moves">0</span> |
+Topildi: <span id="matches">0</span>/8
+</div>
+
+<div class="memory-grid" id="memory"></div>
+
+<button class="btn btn-outline" style="margin-top:20px" onclick="startMemory()">
+QAYTA BOSHLASH
+</button>
+</div>
+
+<div class="game-card">
+<h3>🔠 So'zlar sirini tekshirish</h3>
+<p style="color:#888;font-size:13px">Savolga javob yozing va tekshiring.</p>
+
+<div class="crossword">
+<p id="wordQuestion" style="color:#ddd;font-size:14px">
+Abdulla Qahhor qaysi adabiyot vakili?
+</p>
+
+<input id="wordAnswer" placeholder="Javobingizni yozing...">
+
+<button class="btn btn-gold" onclick="checkWord()">TEKSHIRISH</button>
+
+<p id="wordResult" style="color:#d4af37;font-size:13px"></p>
+
+<button class="btn btn-outline" onclick="nextWord()">KEYINGI SAVOL</button>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- RANKING -->
+<section class="section" id="ranking">
+
+<div class="section-heading">
+<h2 class="gold">BILIMLAR REYTINGI</h2>
+<p>Shaxsiy natijalaringiz</p>
+</div>
+
+<div class="quiz-box">
+
+<div style="text-align:center">
+<h3 style="color:#d4af37;font-family:Cinzel;font-size:22px">
+🏆 SINCHALAK TOP NATIJALAR
+</h3>
+
+<p style="color:#888;margin-top:10px;font-size:13px">
+Eng yaxshi natijangiz avtomatik saqlanadi.
+</p>
+</div>
+
+<table class="rank-table">
+<thead>
+<tr>
+<th>O'rin</th>
+<th>Ishtirokchi</th>
+<th>Ball</th>
+</tr>
+</thead>
+<tbody id="rankingTable"></tbody>
+</table>
+
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<h2>SINCHALAK</h2>
+<p>Abdulla Qahhor ijodiga bag'ishlangan adabiy loyiha</p>
+<p style="margin-top:25px">© 2026 SINCHALAK | Barcha huquqlar hurmat qilinadi</p>
+</footer>
+
+<script>
+
+// NAVIGATION
+function toggleMenu(){
+document.getElementById("navLinks").classList.toggle("active");
+}
+
+document.querySelectorAll(".nav-links a").forEach(link=>{
+link.addEventListener("click",()=>{
+document.getElementById("navLinks").classList.remove("active");
+});
+});
+
+// QUIZ DATA
+const questions=[
+["Sinchalak asarining muallifi kim?",["Abdulla Qahhor","Oybek","G'afur G'ulom","Cho'lpon"],0],
+["Abdulla Qahhor qaysi adabiyot vakili?",["Rus","O'zbek","Qozoq","Tojik"],1],
+["Sinchalak qanday janrdagi asar?",["Roman","Doston","Qissa","Drama"],2],
+["Abdulla Qahhor qachon tug'ilgan?",["1907","1917","1920","1898"],0],
+["Abdulla Qahhor qayerda tug'ilgan?",["Toshkent","Qo'qon","Buxoro","Samarqand"],1],
+["Sinchalak asarida asosiy e'tibor nimaga qaratiladi?",["Inson xarakteriga","Tabiatga","Urushga","Sayohatga"],0],
+["Abdulla Qahhorning mashhur asari qaysi?",["O'tkan kunlar","Sinchalak","Mehrobdan chayon","Shum bola"],1],
+["Abdulla Qahhor qaysi sohada ijod qilgan?",["Adabiyot","Astronomiya","Matematika","Tibbiyot"],0],
+["Qissa qanday asar turiga kiradi?",["Nasriy","Lirik","Musiqiy","Ilmiy"],0],
+["Sinchalak asarining muallifi kim?",["Abdulla Qahhor","Oybek","Hamza","Navoiy"],0],
+["Abdulla Qahhorning adabiy faoliyati qaysi sohada?",["Yozuvchilik","Rassomlik","Haykaltaroshlik","Sport"],0],
+["Qissa asosan qanday shaklda yoziladi?",["Nasr","She'r","Qo'shiq","Drama"],0],
+["Abdulla Qahhor qaysi millat yozuvchisi?",["O'zbek","Turk","Rus","Arab"],0],
+["Sinchalak asari nima haqida?",["Inson va jamiyat","Kosmos","Dengiz","Hayvonot"],0],
+["Abdulla Qahhorning yana bir asari?",["O'g'ri","Alpomish","Boburnoma","Qutadg'u bilig"],0],
+["Adabiy asarni tahlil qilishda nima muhim?",["G'oya va obrazlar","Faqat muqova","Faqat sahifalar","Faqat shrift"],0],
+["Qissada voqealar nima orqali ochiladi?",["Obrazlar va voqealar","Formulalar","Xaritalar","Jadvallar"],0],
+["Abdulla Qahhor qaysi yilda vafot etgan?",["1968","1977","1980","1955"],0],
+["Abdulla Qahhor yozuvchi bo'lganmi?",["Ha","Yo'q","Faqat shoir","Faqat olim"],0],
+["Sinchalak qaysi adabiyotga mansub?",["O'zbek adabiyoti","Ingliz adabiyoti","Fransuz adabiyoti","Nemis adabiyoti"],0],
+["Qissaning asosiy vositasi nima?",["Badiiy so'z","Raqamlar","Rasm","Formula"],0],
+["Asar qahramonlari nima orqali tasvirlanadi?",["Xatti-harakat va nutq","Faqat kiyim","Faqat ism","Faqat yosh"],0],
+["Abdulla Qahhor qanday ijodkor?",["Yozuvchi va dramaturg","Faqat rassom","Faqat musiqachi","Faqat sportchi"],0],
+["Adabiyot insonni nimaga undaydi?",["Fikrlashga","Uxlab qolishga","Hisoblashga","Sukutga"],0],
+["Qissa va roman qaysi turga mansub?",["Epik","Lirik","Musiqiy","Tasviriy"],0],
+["Sinchalak muallifi Abdulla Qahhorning tili qanday?",["Badiiy va obrazli","Faqat ilmiy","Faqat raqamli","Faqat rasmiy"],0],
+["Asarni o'qish qanday foyda beradi?",["Bilim va tafakkurni oshiradi","Faqat vaqt oladi","Hech qanday","Faqat yodlash"],0],
+["Abdulla Qahhorning ijodi nimaga boy?",["Hayotiy tasvirlarga","Formulalarga","Xaritalarga","Jadvallarga"],0],
+["Sinchalakni o'rganishning maqsadi nima?",["Asarni tushunish","Faqat sahifalarni sanash","Muqovani ko'rish","Kitobni yopish"],0],
+["Adabiy qissa nimani ifodalashi mumkin?",["Hayotiy voqealarni","Matematik teoremalarni","Kimyoviy formulalarni","Faqat rasmlarni"],0]
+];
+
+let current=0;
+let points=0;
+let answered=false;
+
+function loadQuestion(){
+answered=false;
+
+document.getElementById("questionCount").textContent=
+"Savol: "+(current+1)+" / "+questions.length;
+
+document.getElementById("score").textContent="Ball: "+points;
+
+document.getElementById("question").textContent=questions[current][0];
+
+document.getElementById("feedback").textContent="";
+document.getElementById("nextBtn").disabled=true;
+
+const answers=document.getElementById("answers");
+answers.innerHTML="";
+
+questions[current][1].forEach((answer,index)=>{
+const button=document.createElement("button");
+button.className="answer";
+button.textContent=answer;
+
+button.onclick=()=>{
+if(answered)return;
+answered=true;
+
+const correct=questions[current][2];
+
+if(index===correct){
+points++;
+button.classList.add("correct");
+document.getElementById("feedback").textContent="To'g'ri javob! +1 ball";
+}else{
+button.classList.add("wrong");
+document.getElementById("feedback").textContent=
+"To'g'ri javob: "+questions[current][1][correct];
+
+answers.children[correct].classList.add("correct");
+}
+
+Array.from(answers.children).forEach(b=>b.disabled=true);
+
+document.getElementById("score").textContent="Ball: "+points;
+document.getElementById("nextBtn").disabled=false;
+};
+
+answers.appendChild(button);
+});
+}
+
+function nextQuestion(){
+if(!answered)return;
+
+if(current<questions.length-1){
+current++;
+loadQuestion();
+}else{
+finishQuiz();
+}
+}
+
+function finishQuiz(){
+document.getElementById("question").textContent=
+"Test yakunlandi! Siz "+questions.length+" ta savoldan "+points+" ball oldingiz.";
+
+document.getElementById("answers").innerHTML="";
+document.getElementById("feedback").textContent="🏆 Ajoyib natija!";
+
+document.getElementById("nextBtn").textContent="QAYTA BOSHLASH";
+document.getElementById("nextBtn").disabled=false;
+document.getElementById("nextBtn").onclick=restartQuiz;
+
+saveScore(points);
+}
+
+function restartQuiz(){
+current=0;
+points=0;
+
+document.getElementById("nextBtn").textContent="KEYINGI →";
+document.getElementById("nextBtn").onclick=nextQuestion;
+
+loadQuestion();
+}
+
+loadQuestion();
+
+// LOCAL STORAGE RANKING
+function saveScore(score){
+let old=Number(localStorage.getItem("sinchalakBest")||0);
+
+if(score>old){
+localStorage.setItem("sinchalakBest",score);
+}
+
+renderRanking();
+}
+
+function renderRanking(){
+const best=Number(localStorage.getItem("sinchalakBest")||0);
+
+document.getElementById("rankingTable").innerHTML=
+`<tr>
+<td>🥇 1</td>
+<td>O'quvchi</td>
+<td>${best} / 30</td>
+</tr>`;
+}
+
+renderRanking();
+
+// MEMORY MATCH
+const symbols=["📘","✍️","📚","🏆","📖","✨","🎓","🧠"];
+let memoryCards=[];
+let firstCard=null;
+let lock=false;
+let moveCount=0;
+let matchCount=0;
+
+function startMemory(){
+memoryCards=[...symbols,...symbols].sort(()=>Math.random()-.5);
+
+firstCard=null;
+lock=false;
+moveCount=0;
+matchCount=0;
+
+document.getElementById("moves").textContent=0;
+document.getElementById("matches").textContent=0;
+
+const board=document.getElementById("memory");
+board.innerHTML="";
+
+memoryCards.forEach((symbol,index)=>{
+const card=document.createElement("button");
+
+card.className="memory-card";
+card.textContent="?";
+
+card.onclick=()=>{
+if(lock||card.classList.contains("matched")||
+card.classList.contains("open"))return;
+
+card.textContent=symbol;
+card.classList.add("open");
+
+if(!firstCard){
+firstCard={card,symbol};
+return;
+}
+
+moveCount++;
+document.getElementById("moves").textContent=moveCount;
+
+if(firstCard.symbol===symbol){
+card.classList.add("matched");
+firstCard.card.classList.add("matched");
+
+firstCard=null;
+matchCount++;
+
+document.getElementById("matches").textContent=matchCount;
+
+if(matchCount===8){
+alert("Tabriklaymiz! Barcha juftliklarni topdingiz!");
+}
+}else{
+lock=true;
+
+const previous=firstCard.card;
+firstCard=null;
+
+setTimeout(()=>{
+card.textContent="?";
+previous.textContent="?";
+
+card.classList.remove("open");
+previous.classList.remove("open");
+
+lock=false;
+},800);
+}
+};
+
+board.appendChild(card);
+});
+}
+
+startMemory();
+
+// WORD GAME
+const wordQuestions=[
+["Abdulla Qahhor qaysi adabiyot vakili?","o'zbek"],
+["Sinchalak asarining janri nima?","qissa"],
+["Asar muallifi kim?","abdulla qahhor"],
+["Adabiy asarda tasvirlangan shaxs nima deyiladi?","obraz"],
+["Badiiy asar yozuvchi nima?","muallif"]
+];
+
+let wordIndex=0;
+
+function checkWord(){
+const answer=document.getElementById("wordAnswer").value
+.trim().toLowerCase();
+
+const correct=wordQuestions[wordIndex][1];
+
+if(answer===correct){
+document.getElementById("wordResult").textContent="✅ To'g'ri javob!";
+}else{
+document.getElementById("wordResult").textContent=
+"❌ To'g'ri javob: "+correct;
+}
+}
+
+function nextWord(){
+wordIndex=(wordIndex+1)%wordQuestions.length;
+
+document.getElementById("wordQuestion").textContent=
+wordQuestions[wordIndex][0];
+
+document.getElementById("wordAnswer").value="";
+document.getElementById("wordResult").textContent="";
+}
+
+</script>
+
+</body>
+</html>
